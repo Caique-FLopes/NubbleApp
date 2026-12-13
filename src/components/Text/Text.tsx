@@ -7,16 +7,37 @@ import React from 'react';
 
 interface TextProps extends RNTextProps {
   preset?: TextVariants;
+  bold?: boolean;
+  italic?: boolean;
+  semiBold?: boolean;
+}
+
+function getFontFamily(
+  bold?: boolean,
+  italic?: boolean,
+  semiBold?: boolean,
+): string {
+  if (bold && italic) return $fontFamily.boldItalic;
+  if (bold) return $fontFamily.bold;
+  if (italic) return $fontFamily.italic;
+  if (semiBold && italic) return $fontFamily.mediumItalic;
+  if (semiBold) return $fontFamily.medium;
+
+  return $fontFamily.regular;
 }
 
 export function Text({
   children,
   preset = 'paragraphMedium',
+  bold,
+  italic,
+  semiBold,
   style,
   ...rest
 }: TextProps) {
+  const fontFamily = getFontFamily(bold, italic, semiBold);
   return (
-    <RNText style={($fontSizes[preset], style)} {...rest}>
+    <RNText style={($fontSizes[preset], { fontFamily }, style)} {...rest}>
       {children}
     </RNText>
   );
@@ -45,4 +66,17 @@ const $fontSizes: Record<TextVariants, TextStyle> = {
 
   paragraphCaption: { fontSize: 12, lineHeight: 16.8 },
   paragraphCaptionSmall: { fontSize: 10, lineHeight: 14 },
+};
+
+const $fontFamily = {
+  black: 'Satoshi-Black',
+  blackItalic: 'Satoshi-BlackItalic',
+  bold: 'Satoshi-Bold',
+  boldItalic: 'Satoshi-BoldItalic',
+  italic: 'Satoshi-Italic',
+  light: 'Satoshi-Light',
+  lightItalic: 'Satoshi-LightItalic',
+  medium: 'Satoshi-Medium',
+  mediumItalic: 'Satoshi-MediumItalic',
+  regular: 'Satoshi-Regular',
 };
